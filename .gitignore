@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+ENV/
+env/
+
+# Python cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local data & credentials
+doctors.json
+
+# Large installer files
+python_installer.exe
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlucoGuard AI — Selamat Datang</title>
+    <meta name="description" content="GlucoGuard AI - Sistem Prediksi Risiko Diabetes Dini berbasis Machine Learning untuk tenaga medis profesional.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "surface":"#faf8ff","outline-variant":"#c3c6d7","on-primary":"#ffffff",
+                        "surface-container-highest":"#e1e2ed","error":"#ba1a1a",
+                        "surface-dim":"#d9d9e5","primary-fixed":"#dbe1ff",
+                        "inverse-surface":"#2e3039","on-primary-container":"#eeefff",
+                        "primary":"#004ac6","surface-bright":"#faf8ff",
+                        "on-background":"#191b23","background":"#faf8ff",
+                        "tertiary-container":"#bc4800","tertiary":"#943700",
+                        "on-tertiary":"#ffffff","surface-variant":"#e1e2ed",
+                        "surface-container":"#ededf9","on-surface":"#191b23",
+                        "inverse-primary":"#b4c5ff","on-surface-variant":"#434655",
+                        "surface-container-lowest":"#ffffff","secondary":"#505f76",
+                        "surface-container-high":"#e7e7f3","on-secondary":"#ffffff",
+                        "surface-container-low":"#f3f3fe","primary-fixed-dim":"#b4c5ff",
+                        "primary-container":"#2563eb","outline":"#737686",
+                        "secondary-container":"#d0e1fb","on-secondary-container":"#54647a",
+                        "on-primary-fixed":"#00174b"
+                    },
+                    spacing: { "gutter":"24px","stack-gap":"16px","container-max":"1280px","section-gap":"48px","margin-mobile":"16px","margin-desktop":"40px" },
+                    fontFamily: { "body-md":["Inter"],"headline-xl":["Inter"],"headline-xl-mobile":["Inter"],"body-lg":["Inter"],"label-md":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"] },
+                    fontSize: {
+                        "headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],
+                        "headline-xl-mobile":["28px",{"lineHeight":"34px","fontWeight":"700"}],
+                        "headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],
+                        "body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],
+                        "body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],
+                        "body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],
+                        "label-md":["14px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"600"}],
+                        "label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/css/shared.css">
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+
+    <!-- Navbar -->
+    <header class="bg-surface w-full top-0 border-b border-outline-variant sticky z-50">
+        <div class="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1">monitor_heart</span>
+                <span class="font-headline-md text-headline-md font-bold text-primary">GlucoGuard AI</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="/login" class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">Login</a>
+                <a href="/login" class="bg-primary text-on-primary font-label-md text-label-md py-2 px-5 rounded-full hover:bg-primary-container transition-colors">Daftar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-grow flex items-center justify-center hero-gradient relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-20 dot-pattern"></div>
+        <div class="max-w-container-max mx-auto px-gutter py-section-gap w-full z-10">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-24">
+                <!-- Character Image -->
+                <div class="w-full max-w-md flex-shrink-0 animate-fade-in-up">
+                    <img alt="Friendly 3D cartoon doctor waving" class="w-full h-auto drop-shadow-2xl animate-character-wave"
+                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCweVGMl3kjzHfLpURrT8N8A0RE3Rnx-IlsDPb1oNh2WBb10bt-m0spAfwnl9T66r6B7Yqe8Sllqd5Ti0SHzfP8MCrYvASHCTRnITHmONWcNpK_GXbSglB7n1aqoKGXLAY13pdF2D-pixKo2IsMfkW-FeWV3I0zTvvuxu7FGQcHSSPy0O5Lkc-tOefi-klfHJciW91Wsw1z0KJzD08oB16LBKEgn-AtFqrxxi8-r9aC0Mqsy9m1zBh-yryH3llHAcc7VM4mKpdHkzg">
+                </div>
+                <!-- Text Content -->
+                <div class="text-center md:text-left max-w-xl animate-fade-in-up" style="animation-delay:0.2s">
+                    <h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface mb-6">
+                        Selamat datang di<br>
+                        <span class="text-primary">GlucoGuard AI</span>
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                        Sistem prediksi risiko diabetes dini berbasis <strong>Random Forest</strong> dengan optimasi fitur <strong>PSO</strong>. Akurasi hingga <strong>99.04%</strong> untuk membantu keputusan klinis Anda.
+                    </p>
+                    <a href="/login" id="btn-mulai"
+                       class="inline-flex bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-4 px-8 rounded-full shadow-[0_4px_12px_rgba(0,74,198,0.2)] hover:shadow-[0_6px_16px_rgba(0,74,198,0.3)] transition-all duration-300 items-center gap-2 group mx-auto md:mx-0">
+                        Mulai Sekarang
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="bg-surface-container-low py-section-gap">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <h2 class="font-headline-md text-headline-md text-center text-on-surface mb-10">Mengapa GlucoGuard AI?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-surface-container-lowest p-6 rounded-xl border border-surface-variant card-hover">
+                    <span class="material-symbols-outlined text-primary text-[32px] mb-4" style="font-variation-settings:'FILL' 1">psychology</span>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-2">Machine Learning Tervalidasi</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Random Forest Classifier dengan Cross-Validation 10-Fold dan evaluasi pada data uji terpisah.</p>
+                </div>
+                <div class="bg-surface-container-lowest p-6 rounded-xl border border-surface-variant card-hover">
+                    <span class="material-symbols-outlined text-primary text-[32px] mb-4" style="font-variation-settings:'FILL' 1">tune</span>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-2">Optimasi PSO</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Particle Swarm Optimization memilih 13 dari 16 fitur terbaik, mengurangi kompleksitas tanpa mengorbankan akurasi.</p>
+                </div>
+                <div class="bg-surface-container-lowest p-6 rounded-xl border border-surface-variant card-hover">
+                    <span class="material-symbols-outlined text-primary text-[32px] mb-4" style="font-variation-settings:'FILL' 1">speed</span>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-2">Hasil Instan</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Prediksi risiko diabetes dalam hitungan milidetik, lengkap dengan probabilitas dan analisis fitur penting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container w-full py-8 border-t border-outline-variant mt-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-stack-gap">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;font-size:18px">monitor_heart</span>
+                <span class="font-label-md text-label-md font-bold text-on-surface">GlucoGuard AI</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 md:mb-0">
+                <a href="#" class="text-on-secondary-container hover:text-primary transition-colors font-body-sm text-body-sm">Privacy Policy</a>
+                <a href="#" class="text-on-secondary-container hover:text-primary transition-colors font-body-sm text-body-sm">Terms of Service</a>
+                <a href="#" class="text-on-secondary-container hover:text-primary transition-colors font-body-sm text-body-sm">HIPAA Compliance</a>
+            </div>
+            <div class="font-body-sm text-body-sm text-secondary text-center md:text-right">
+                © 2026 GlucoGuard AI Medical Systems. Clinical use only.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/shared.js"></script>
+    <script>
+        // If already logged in, redirect the "Mulai Sekarang" button to dashboard
+        const auth = getAuth();
+        if (auth) {
+            document.getElementById('btn-mulai').href = '/dashboard';
+        }
+    </script>
+</body>
+</html>

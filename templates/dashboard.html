@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlucoGuard AI — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config={theme:{extend:{
+            colors:{"surface":"#faf8ff","outline-variant":"#c3c6d7","on-primary":"#ffffff","surface-container-highest":"#e1e2ed","error":"#ba1a1a","surface-dim":"#d9d9e5","primary-fixed":"#dbe1ff","on-primary-container":"#eeefff","primary":"#004ac6","surface-bright":"#faf8ff","on-background":"#191b23","background":"#faf8ff","tertiary-container":"#bc4800","tertiary":"#943700","on-tertiary":"#ffffff","surface-variant":"#e1e2ed","surface-container":"#ededf9","on-surface":"#191b23","inverse-primary":"#b4c5ff","on-surface-variant":"#434655","surface-container-lowest":"#ffffff","secondary":"#505f76","surface-container-high":"#e7e7f3","on-secondary":"#ffffff","surface-container-low":"#f3f3fe","primary-fixed-dim":"#b4c5ff","primary-container":"#2563eb","outline":"#737686","secondary-container":"#d0e1fb","on-secondary-container":"#54647a","on-primary-fixed":"#00174b","on-primary-fixed-variant":"#003ea8","error-container":"#ffdad6","on-error-container":"#93000a"},
+            spacing:{"gutter":"24px","stack-gap":"16px","container-max":"1280px","section-gap":"48px","margin-mobile":"16px","margin-desktop":"40px"},
+            fontFamily:{"body-md":["Inter"],"headline-xl":["Inter"],"body-lg":["Inter"],"label-md":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"headline-lg":["Inter"]},
+            fontSize:{"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["14px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}]}
+        }}}
+    </script>
+    <link rel="stylesheet" href="/static/css/shared.css">
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+
+    <!-- Navbar -->
+    <header class="bg-surface w-full top-0 border-b border-outline-variant sticky z-50">
+        <div class="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+            <a href="/dashboard" class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1">monitor_heart</span>
+                <span class="font-headline-md text-headline-md font-bold text-primary">GlucoGuard AI</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 h-full">
+                <a href="/dashboard" data-nav-link="dashboard" class="h-full flex items-center text-primary border-b-2 border-primary font-body-md text-body-md">Dashboard</a>
+                <a href="/assessment" data-nav-link="assessment" class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">Risk Assessment</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <span class="hidden sm:inline font-body-sm text-body-sm text-on-surface-variant" data-doctor-name>Dokter</span>
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-md text-[12px]" id="avatar-initials">D</div>
+                <button onclick="handleLogout()" class="text-on-surface-variant hover:text-error transition-colors" title="Logout">
+                    <span class="material-symbols-outlined">logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <div class="max-w-container-max mx-auto px-gutter py-8">
+            <!-- Welcome Banner -->
+            <div class="bg-primary-fixed rounded-xl p-6 mb-8 animate-fade-in-up">
+                <h1 class="font-headline-lg text-headline-lg text-on-primary-fixed mb-2">Selamat datang, <span data-doctor-name>Dokter</span> 👋</h1>
+                <p class="font-body-md text-body-md text-on-primary-fixed-variant opacity-80">Siap untuk membantu pasien hari ini? Mulai analisis risiko diabetes dengan presisi klinis.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-5 card-hover animate-fade-in-up" style="animation-delay:0.1s">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1">assessment</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">Hari ini</span>
+                    </div>
+                    <div class="font-headline-lg text-headline-lg text-on-surface" id="stat-today">0</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant">Total Asesmen</div>
+                </div>
+                <div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-5 card-hover animate-fade-in-up" style="animation-delay:0.15s">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="material-symbols-outlined text-error" style="font-variation-settings:'FILL' 1">warning</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">Risiko Tinggi</span>
+                    </div>
+                    <div class="font-headline-lg text-headline-lg text-error" id="stat-positive">0</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant">Kasus Positif</div>
+                </div>
+                <div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-5 card-hover animate-fade-in-up" style="animation-delay:0.2s">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="material-symbols-outlined text-[#16a34a]" style="font-variation-settings:'FILL' 1">check_circle</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">Risiko Rendah</span>
+                    </div>
+                    <div class="font-headline-lg text-headline-lg text-[#16a34a]" id="stat-negative">0</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant">Kasus Negatif</div>
+                </div>
+                <div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-5 card-hover animate-fade-in-up" style="animation-delay:0.25s">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1">database</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">Total</span>
+                    </div>
+                    <div class="font-headline-lg text-headline-lg text-on-surface" id="stat-all">0</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant">Semua Asesmen</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Quick Actions -->
+                <div class="lg:col-span-1 space-y-4">
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Aksi Cepat</h2>
+                    <a href="/assessment" class="flex items-center gap-4 bg-primary text-on-primary p-5 rounded-xl hover:bg-primary-container transition-colors card-hover group">
+                        <span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1">add_circle</span>
+                        <div>
+                            <div class="font-label-md text-label-md">Asesmen Baru</div>
+                            <div class="font-body-sm text-[13px] opacity-80">Mulai analisis risiko pasien</div>
+                        </div>
+                        <span class="material-symbols-outlined ml-auto group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </a>
+
+                    <!-- Model Performance Summary -->
+                    <div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-5">
+                        <h3 class="font-label-md text-label-md text-on-surface mb-4">Performa Model Aktif (PSO)</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Test Accuracy</span>
+                                <span class="font-label-md text-label-md text-primary">99.04%</span>
+                            </div>
+                            <div class="importance-bar"><div class="importance-bar-fill" style="width:99.04%"></div></div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Precision</span>
+                                <span class="font-label-md text-label-md text-primary">99.06%</span>
+                            </div>
+                            <div class="importance-bar"><div class="importance-bar-fill" style="width:99.06%"></div></div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">F1-Score</span>
+                                <span class="font-label-md text-label-md text-primary">99.04%</span>
+                            </div>
+                            <div class="importance-bar"><div class="importance-bar-fill" style="width:99.04%"></div></div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Fitur Digunakan</span>
+                                <span class="font-label-md text-label-md text-on-surface">13 / 16</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Comparison Table -->
+                <div class="lg:col-span-2">
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Perbandingan Metode Feature Selection</h2>
+                    <div class="bg-surface-container-lowest rounded-xl border border-surface-variant overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="bg-surface-container">
+                                        <th class="px-4 py-3 text-left font-label-md text-label-md text-on-surface-variant">Metode</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">Fitur</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">CV Acc</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">Test Acc</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">F1</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">Waktu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for m in comparison %}
+                                    <tr class="border-t border-surface-variant hover:bg-surface-container-low transition-colors {% if m.method == 'PSO' %}bg-primary-fixed/20{% endif %}">
+                                        <td class="px-4 py-3 font-body-md text-body-md text-on-surface">
+                                            {{ m.method }}
+                                            {% if m.method == 'PSO' %}<span class="ml-1 text-[10px] bg-primary text-on-primary px-1.5 py-0.5 rounded-full font-bold">AKTIF</span>{% endif %}
+                                        </td>
+                                        <td class="px-4 py-3 text-center font-body-md text-body-md text-on-surface">{{ m.features }}</td>
+                                        <td class="px-4 py-3 text-center font-body-md text-body-md text-on-surface">{{ "%.2f"|format(m.cv_acc * 100) }}%</td>
+                                        <td class="px-4 py-3 text-center font-label-md text-label-md text-primary">{{ "%.2f"|format(m.test_acc * 100) }}%</td>
+                                        <td class="px-4 py-3 text-center font-body-md text-body-md text-on-surface">{{ "%.2f"|format(m.f1 * 100) }}%</td>
+                                        <td class="px-4 py-3 text-center font-body-sm text-body-sm text-on-surface-variant">{{ "%.1f"|format(m.time) }}s</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recent Assessments -->
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4 mt-6">Riwayat Asesmen Terbaru</h2>
+                    <div class="bg-surface-container-lowest rounded-xl border border-surface-variant overflow-hidden">
+                        <div id="history-empty" class="p-8 text-center text-on-surface-variant">
+                            <span class="material-symbols-outlined text-[48px] text-outline-variant mb-3">clinical_notes</span>
+                            <p class="font-body-md text-body-md">Belum ada riwayat asesmen.</p>
+                            <a href="/assessment" class="inline-flex items-center gap-1 text-primary font-label-md text-label-md mt-2 hover:underline">
+                                Mulai Asesmen Pertama <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </a>
+                        </div>
+                        <div id="history-table" class="hidden overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="bg-surface-container">
+                                        <th class="px-4 py-3 text-left font-label-md text-label-md text-on-surface-variant">Pasien</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">Hasil</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">Probabilitas</th>
+                                        <th class="px-4 py-3 text-center font-label-md text-label-md text-on-surface-variant">Metode</th>
+                                        <th class="px-4 py-3 text-right font-label-md text-label-md text-on-surface-variant">Waktu</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container w-full py-6 border-t border-outline-variant mt-auto">
+        <div class="flex justify-between items-center px-gutter max-w-container-max mx-auto">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">GlucoGuard AI © 2026</span>
+            <span class="font-body-sm text-body-sm text-secondary">Clinical use only</span>
+        </div>
+    </footer>
+
+    <script src="/static/js/shared.js"></script>
+    <script>
+        const auth = requireAuth();
+        if (auth) {
+            updateDoctorName();
+            // Set avatar initials
+            const initials = auth.name.replace('Dr. ','').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+            document.getElementById('avatar-initials').textContent = initials || 'D';
+
+            // Update stats
+            const stats = getTodayStats();
+            document.getElementById('stat-today').textContent = stats.total;
+            document.getElementById('stat-positive').textContent = stats.positive;
+            document.getElementById('stat-negative').textContent = stats.negative;
+            document.getElementById('stat-all').textContent = stats.allTime;
+
+            // Render history
+            const history = getAssessmentHistory();
+            if (history.length > 0) {
+                document.getElementById('history-empty').classList.add('hidden');
+                document.getElementById('history-table').classList.remove('hidden');
+                const tbody = document.getElementById('history-body');
+                history.slice(0, 10).forEach(h => {
+                    const isPositive = h.prediction === 'Positive';
+                    const time = new Date(h.saved_at);
+                    const timeStr = time.toLocaleDateString('id-ID',{day:'numeric',month:'short'}) + ' ' + time.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+                    tbody.innerHTML += `
+                        <tr class="border-t border-surface-variant hover:bg-surface-container-low transition-colors">
+                            <td class="px-4 py-3 font-body-md text-body-md text-on-surface">${h.patient_name||'N/A'} <span class="text-on-surface-variant font-body-sm">(${h.patient_age} thn)</span></td>
+                            <td class="px-4 py-3 text-center">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-[11px] ${isPositive?'bg-error-container text-on-error-container':'bg-[#dcfce7] text-[#166534]'}">
+                                    <span class="material-symbols-outlined text-[14px]">${isPositive?'warning':'check_circle'}</span>
+                                    ${isPositive?'Positif':'Negatif'}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-center font-label-md text-label-md ${isPositive?'text-error':'text-[#16a34a]'}">${h.probability_positive}%</td>
+                            <td class="px-4 py-3 text-center font-body-sm text-body-sm text-on-surface-variant">${(h.method||'pso').toUpperCase()}</td>
+                            <td class="px-4 py-3 text-right font-body-sm text-body-sm text-on-surface-variant">${timeStr}</td>
+                        </tr>`;
+                });
+            }
+        }
+
+        function handleLogout() {
+            clearAuth();
+            showToast('Berhasil logout', 'info');
+            setTimeout(() => { window.location.href = '/login'; }, 600);
+        }
+    </script>
+</body>
+</html>

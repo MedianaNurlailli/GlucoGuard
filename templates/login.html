@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlucoGuard AI — Login / Daftar</title>
+    <meta name="description" content="Login atau daftar akun dokter untuk mengakses sistem prediksi risiko diabetes GlucoGuard AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "surface":"#faf8ff","outline-variant":"#c3c6d7","on-primary":"#ffffff",
+                        "surface-container-highest":"#e1e2ed","error":"#ba1a1a",
+                        "error-container":"#ffdad6","on-error-container":"#93000a",
+                        "surface-dim":"#d9d9e5","primary-fixed":"#dbe1ff",
+                        "inverse-surface":"#2e3039","on-primary-container":"#eeefff",
+                        "primary":"#004ac6","surface-bright":"#faf8ff",
+                        "on-background":"#191b23","background":"#faf8ff",
+                        "on-surface":"#191b23","surface-variant":"#e1e2ed",
+                        "surface-container":"#ededf9","on-surface-variant":"#434655",
+                        "surface-container-lowest":"#ffffff","secondary":"#505f76",
+                        "surface-container-high":"#e7e7f3","on-secondary":"#ffffff",
+                        "surface-container-low":"#f3f3fe","primary-fixed-dim":"#b4c5ff",
+                        "primary-container":"#2563eb","outline":"#737686",
+                        "secondary-container":"#d0e1fb","on-secondary-container":"#54647a",
+                        "on-primary-fixed":"#00174b","on-primary-fixed-variant":"#003ea8"
+                    },
+                    spacing: { "gutter":"24px","stack-gap":"16px","container-max":"1280px","section-gap":"48px","margin-mobile":"16px","margin-desktop":"40px","unit":"4px" },
+                    fontFamily: { "body-md":["Inter"],"headline-xl":["Inter"],"headline-lg":["Inter"],"headline-lg-mobile":["Inter"],"body-lg":["Inter"],"label-md":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"] },
+                    fontSize: {
+                        "headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],
+                        "headline-lg-mobile":["24px",{"lineHeight":"30px","fontWeight":"700"}],
+                        "headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],
+                        "body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],
+                        "body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],
+                        "body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],
+                        "label-md":["14px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"600"}],
+                        "label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/css/shared.css">
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased">
+
+    <main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+        <div class="w-full max-w-[1000px] bg-surface-container-lowest rounded-xl border border-surface-variant flex flex-col md:flex-row overflow-hidden" style="box-shadow:0 4px 12px rgba(0,0,0,0.04)">
+
+            <!-- Branding Side -->
+            <div class="md:w-1/2 bg-surface-container-low p-margin-desktop flex flex-col justify-between border-b md:border-b-0 md:border-r border-surface-variant relative overflow-hidden">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image:radial-gradient(#004ac6 2px,transparent 2px);background-size:24px 24px"></div>
+                <div class="relative z-10">
+                    <a href="/" class="flex items-center gap-unit mb-section-gap">
+                        <span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings:'FILL' 1">monitor_heart</span>
+                        <h1 class="font-headline-md text-headline-md font-bold text-primary">GlucoGuard AI</h1>
+                    </a>
+                    <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-stack-gap">
+                        Selamat datang, Dokter.
+                    </h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Silakan masuk ke akun Anda untuk mengakses alat prediksi dan manajemen data pasien dengan presisi klinis.
+                    </p>
+                </div>
+                <div class="hidden md:flex flex-col gap-3 relative z-10 mt-section-gap">
+                    <div class="flex items-center gap-stack-gap text-on-surface-variant bg-surface-container p-stack-gap rounded-lg border border-surface-variant">
+                        <span class="material-symbols-outlined text-primary">shield_person</span>
+                        <p class="font-body-sm text-body-sm">Akses aman dan terenkripsi untuk tenaga medis profesional.</p>
+                    </div>
+                    <div class="flex items-center gap-stack-gap text-on-surface-variant bg-surface-container p-stack-gap rounded-lg border border-surface-variant">
+                        <span class="material-symbols-outlined text-primary">verified</span>
+                        <p class="font-body-sm text-body-sm">Akurasi prediksi hingga 99.04% dengan optimasi PSO.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Side -->
+            <div class="md:w-1/2 p-margin-mobile md:p-margin-desktop bg-surface-container-lowest relative">
+                <!-- Tabs -->
+                <div class="flex p-1 bg-surface-container rounded-lg mb-section-gap">
+                    <button id="tab-login" onclick="switchTab('login')"
+                            class="flex-1 py-2 font-label-md text-label-md rounded-md transition-all bg-surface-container-lowest text-primary shadow-sm">Login</button>
+                    <button id="tab-register" onclick="switchTab('register')"
+                            class="flex-1 py-2 font-label-md text-label-md rounded-md transition-all text-on-surface-variant hover:text-on-surface">Daftar</button>
+                </div>
+
+                <div class="relative">
+                    <!-- Login Form -->
+                    <form id="form-login" class="form-panel flex flex-col gap-stack-gap form-visible" onsubmit="event.preventDefault();handleLogin()">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-unit" for="login-id">Nomor ID Dokter</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">badge</span>
+                                <input id="login-id" type="text" required placeholder="Masukkan Nomor ID (cth: DOC001)"
+                                       class="w-full pl-10 pr-3 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-unit">
+                                <label class="block font-label-md text-label-md text-on-surface" for="login-password">Password</label>
+                            </div>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                                <input id="login-password" type="password" required placeholder="Masukkan Password"
+                                       class="w-full pl-10 pr-10 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-colors">
+                                <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="login-error" class="hidden bg-error-container text-on-error-container font-body-sm text-body-sm p-3 rounded-lg flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">error</span>
+                            <span id="login-error-msg"></span>
+                        </div>
+                        <button id="btn-login" type="submit"
+                                class="w-full mt-stack-gap bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-on-primary-fixed-variant transition-colors flex justify-center items-center h-12">
+                            <span class="btn-text">Masuk Sekarang</span>
+                            <span class="material-symbols-outlined animate-spin hidden btn-spinner">progress_activity</span>
+                        </button>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-1">
+                            Default: <strong>DOC001</strong> / <strong>admin123</strong>
+                        </p>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="form-register" class="form-panel flex flex-col gap-stack-gap form-hidden" onsubmit="event.preventDefault();handleRegister()">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-unit" for="reg-name">Nama Lengkap</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">person</span>
+                                <input id="reg-name" type="text" required placeholder="Dr. Nama Lengkap"
+                                       class="w-full pl-10 pr-3 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-unit" for="reg-id">Nomor ID Dokter</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">badge</span>
+                                <input id="reg-id" type="text" required placeholder="Nomor Registrasi Unik"
+                                       class="w-full pl-10 pr-3 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-unit" for="reg-email">Email</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                                <input id="reg-email" type="email" required placeholder="email@klinik.com"
+                                       class="w-full pl-10 pr-3 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-unit" for="reg-password">Password</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                                <input id="reg-password" type="password" required placeholder="Buat Password (min 6 karakter)"
+                                       class="w-full pl-10 pr-10 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-colors">
+                                <button type="button" onclick="togglePassword('reg-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="register-error" class="hidden bg-error-container text-on-error-container font-body-sm text-body-sm p-3 rounded-lg flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">error</span>
+                            <span id="register-error-msg"></span>
+                        </div>
+                        <button id="btn-register" type="submit"
+                                class="w-full mt-stack-gap bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-on-primary-fixed-variant transition-colors flex justify-center items-center h-12">
+                            <span class="btn-text">Daftar Sekarang</span>
+                            <span class="material-symbols-outlined animate-spin hidden btn-spinner">progress_activity</span>
+                        </button>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-1">
+                            Dengan mendaftar, Anda menyetujui Ketentuan Layanan klinis kami.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-8 px-margin-desktop border-t border-outline-variant bg-surface-container text-on-surface-variant font-body-sm text-body-sm">
+        <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-gap">
+            <div class="font-label-md text-label-md font-bold text-on-surface">GlucoGuard AI</div>
+            <p>© 2026 GlucoGuard AI. Medical Disclaimer: This tool is for educational purposes and does not replace professional medical advice.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/shared.js"></script>
+    <script>
+        // If already logged in, redirect to dashboard
+        if (getAuth()) { window.location.href = '/dashboard'; }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('form-login');
+            const registerForm = document.getElementById('form-register');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const active = ['bg-surface-container-lowest','text-primary','shadow-sm'];
+            const inactive = ['text-on-surface-variant','hover:text-on-surface'];
+
+            if (tab === 'login') {
+                loginForm.classList.replace('form-hidden','form-visible');
+                registerForm.classList.replace('form-visible','form-hidden');
+                tabLogin.classList.add(...active); tabLogin.classList.remove(...inactive);
+                tabRegister.classList.add(...inactive); tabRegister.classList.remove(...active);
+            } else {
+                registerForm.classList.replace('form-hidden','form-visible');
+                loginForm.classList.replace('form-visible','form-hidden');
+                tabRegister.classList.add(...active); tabRegister.classList.remove(...inactive);
+                tabLogin.classList.add(...inactive); tabLogin.classList.remove(...active);
+            }
+            // Hide errors on tab switch
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('register-error').classList.add('hidden');
+        }
+
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        function setButtonLoading(btn, loading) {
+            const text = btn.querySelector('.btn-text');
+            const spinner = btn.querySelector('.btn-spinner');
+            if (loading) {
+                btn.classList.add('opacity-70','cursor-not-allowed');
+                btn.disabled = true;
+                text.classList.add('hidden');
+                spinner.classList.remove('hidden');
+            } else {
+                btn.classList.remove('opacity-70','cursor-not-allowed');
+                btn.disabled = false;
+                text.classList.remove('hidden');
+                spinner.classList.add('hidden');
+            }
+        }
+
+        async function handleLogin() {
+            const btn = document.getElementById('btn-login');
+            const errorEl = document.getElementById('login-error');
+            const errorMsg = document.getElementById('login-error-msg');
+            errorEl.classList.add('hidden');
+
+            const doctor_id = document.getElementById('login-id').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!doctor_id || !password) {
+                errorMsg.textContent = 'ID dan Password wajib diisi';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            setButtonLoading(btn, true);
+            try {
+                const data = await apiPost('/api/login', { doctor_id, password });
+                setAuth(data);
+                showToast('Login berhasil! Mengalihkan...', 'success');
+                setTimeout(() => { window.location.href = '/dashboard'; }, 800);
+            } catch (err) {
+                errorMsg.textContent = err.message;
+                errorEl.classList.remove('hidden');
+                setButtonLoading(btn, false);
+            }
+        }
+
+        async function handleRegister() {
+            const btn = document.getElementById('btn-register');
+            const errorEl = document.getElementById('register-error');
+            const errorMsg = document.getElementById('register-error-msg');
+            errorEl.classList.add('hidden');
+
+            const name = document.getElementById('reg-name').value.trim();
+            const doctor_id = document.getElementById('reg-id').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (!name || !doctor_id || !email || !password) {
+                errorMsg.textContent = 'Semua field wajib diisi';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            if (password.length < 6) {
+                errorMsg.textContent = 'Password minimal 6 karakter';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            setButtonLoading(btn, true);
+            try {
+                const data = await apiPost('/api/register', { name, doctor_id, email, password });
+                setAuth(data);
+                showToast('Registrasi berhasil! Selamat datang, ' + data.name, 'success');
+                setTimeout(() => { window.location.href = '/dashboard'; }, 800);
+            } catch (err) {
+                errorMsg.textContent = err.message;
+                errorEl.classList.remove('hidden');
+                setButtonLoading(btn, false);
+            }
+        }
+    </script>
+</body>
+</html>

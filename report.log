@@ -1,0 +1,5 @@
+2026-06-11 06:53:01,612 - pyswarms.discrete.binary - INFO - Optimize for 15 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.9, 'k': 3, 'p': 2}
+2026-06-11 06:53:33,275 - pyswarms.discrete.binary - INFO - Optimization finished | best cost: 0.033590518889236365, best pos: [1 1 1 1 0 1 1 1 1 1 0 1 1 0 1 1]
+2026-06-11 07:08:00,088 - pyswarms.discrete.binary - INFO - Optimize for 15 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.9, 'k': 3, 'p': 2}
+2026-06-11 07:08:25,408 - pyswarms.discrete.binary - INFO - Optimization finished | best cost: 0.033590518889236365, best pos: [1 1 1 1 0 1 1 1 1 1 0 1 1 0 1 1]
+2026-06-11 08:22:30,832 - pyswarms.discrete.binary - INFO - Optimize for 15 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.9, 'k': 3, 'p': 2}
