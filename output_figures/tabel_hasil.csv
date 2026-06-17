@@ -1,5 +1,0 @@
-Metode,Jumlah Fitur,CV Accuracy,Test Accuracy,Precision,Recall,F1-Score,Waktu (s)
-Baseline (No FS),16,0.9735,0.9904,0.9906,0.9904,0.9904,9.6
-SFS,14,0.9663,1.0,1.0,1.0,1.0,61.93
-SBS,14,0.9736,0.9712,0.9732,0.9712,0.9713,51.98
-PSO,13,0.9736,0.9904,0.9906,0.9904,0.9904,26.89

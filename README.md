@@ -1,36 +1,37 @@
-# GlucoGuard AI — Early Diabetes Risk Prediction
+# Riset Optimasi Seleksi Fitur untuk Prediksi Diabetes dini (Random Forest Classifier)
 
-GlucoGuard AI adalah sistem prediksi risiko diabetes dini berbasis Machine Learning yang dikembangkan untuk membantu tenaga medis melakukan skrining awal secara instan dan presisi. 
+Proyek ini bertujuan untuk menganalisis dan membandingkan performa algoritma **Random Forest Classifier** menggunakan 10-Fold Cross Validation dengan menerapkan 3 metode seleksi fitur (*Feature Selection*):
+1. **SFS (Sequential Forward Selection)**
+2. **SBS (Sequential Backward Selection)**
+3. **PSO (Particle Swarm Optimization)** - Implementasi Kustom Biner
 
-Aplikasi ini menggunakan algoritme **Random Forest Classifier** yang dioptimalkan dengan **Particle Swarm Optimization (PSO)** untuk mereduksi fitur dari 16 menjadi 13 fitur penting tanpa mengorbankan akurasi.
+Tujuan riset ini adalah mengidentifikasi kombinasi fitur paling optimal yang dapat mereduksi jumlah fitur input dari dataset `diabetes_data_upload.csv` (16 fitur awal) namun tetap mempertahankan akurasi klasifikasi yang tinggi, mendekati atau menyamai hasil dari jurnal ilmiah referensi.
 
-## Performa Model
+---
 
-Berdasarkan pengujian komparatif, berikut adalah hasil akurasi model yang digunakan:
+## Perbandingan Hasil Akhir (10-Fold Cross Validation)
 
-| Metode Feature Selection | Jumlah Fitur | CV Accuracy | Test Accuracy | F1-Score |
-| :--- | :---: | :---: | :---: | :---: |
-| **Baseline (Tanpa FS)** | 16 | 97.35% | 99.04% | 0.9904 |
-| **SFS (Forward)** | 14 | 96.63% | 100.00% | 1.0000 |
-| **SBS (Backward)** | 14 | 97.36% | 97.12% | 0.9713 |
-| **PSO (Optimized)** | **13** | **97.36%** | **99.04%** | **0.9904** |
+Berdasarkan pengujian deterministik menggunakan `random_state=42` pada dataset `diabetes_data_upload.csv`, berikut adalah hasil evaluasi metrik kinerja model:
 
-*PSO dipilih sebagai metode utama karena menghasilkan model yang lebih efisien (hanya butuh 13 parameter input) dengan akurasi yang tetap tinggi (99.04%).*
+| Metode | Jumlah Fitur | Akurasi CV | Precision | Recall | F1-Score |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline (Tanpa FS)** | 16 | 98.65% | 98.70% | 98.65% | 98.65% |
+| **SFS (Forward)** | **11** | **98.65%** | **98.71%** | **98.65%** | **98.65%** |
+| **SBS (Backward)** | 11 | 98.08% | 98.16% | 98.08% | 98.07% |
+| **PSO (Optimized)** | **8** | 96.54% | 96.62% | 96.54% | 96.54% |
+
+### Kesimpulan Riset
+1. **SFS (Sequential Forward Selection)** terpilih sebagai metode **terbaik** karena mampu memotong jumlah fitur dari 16 menjadi **11 fitur** dengan akurasi yang **sama persis** dengan baseline (98.65%).
+2. **PSO** memberikan reduksi fitur paling agresif (hanya butuh **8 fitur**) dengan akurasi yang masih sangat baik di angka **96.54%**, menjadikannya alternatif terbaik apabila efisiensi jumlah fitur adalah prioritas utama.
 
 ---
 
 ## Panduan Instalasi & Penggunaan
 
 ### 1. Prasyarat
-Pastikan komputer Anda sudah terinstal **Python 3.10** atau versi yang lebih baru, serta **Git**.
+Pastikan komputer Anda sudah terinstal **Python 3.10** (atau versi terbaru) dan virtual environment siap digunakan.
 
-### 2. Kloning Repositori
-```bash
-git clone https://github.com/USERNAME/REPOSITORY_NAME.git
-cd REPOSITORY_NAME
-```
-
-### 3. Buat & Aktifkan Virtual Environment
+### 2. Membuat & Mengaktifkan Virtual Environment
 * **Windows (PowerShell)**:
   ```powershell
   python -m venv .venv
@@ -41,44 +42,55 @@ cd REPOSITORY_NAME
   python -m venv .venv
   .venv\Scripts\activate.bat
   ```
-* **macOS / Linux**:
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate
-  ```
 
-### 4. Instal Dependensi
+### 3. Instalasi Dependensi
+Jalankan perintah berikut untuk menginstal pustaka yang diperlukan:
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## Menjalankan Aplikasi
-
-### Langkah Awal: Latih & Simpan Model ML
-Jalankan skrip berikut untuk melatih model Random Forest (Baseline & PSO) menggunakan dataset `diabetes_data_upload.csv`. Skrip ini akan membuat folder `saved_models/` yang berisi file model ter-serialisasi (`.joblib`):
+### 4. Menjalankan Pipeline Machine Learning
+Jalankan skrip utama riset menggunakan Python interpreter di virtual environment Anda:
 ```bash
-python train_and_save_model.py
+python diabetes_ml_pipeline.py
 ```
 
-### Langkah Kedua: Jalankan Server Web Flask
-Nyalakan server lokal untuk membuka web antarmuka GlucoGuard AI:
-```bash
-python app.py
-```
-Setelah berjalan, buka browser Anda dan kunjungi: **`http://localhost:5000`**
-
 ---
 
-## Detail Akun Demo (Default)
-Untuk login pertama kali sebagai dokter pada sistem lokal, gunakan akun default berikut:
-* **Nomor ID Dokter**: `DOC001`
-* **Password**: `admin123`
+## Daftar Fitur Optimal Terpilih
 
-*(Anda juga bisa mendaftarkan akun dokter baru melalui tombol **Daftar** di aplikasi).*
+### SFS (11 Fitur Terpilih)
+1. `Age`
+2. `Gender`
+3. `Polyuria`
+4. `Polydipsia`
+5. `sudden weight loss`
+6. `Genital thrush`
+7. `Itching`
+8. `Irritability`
+9. `muscle stiffness`
+10. `Alopecia`
+11. `Obesity`
 
----
+### SBS (11 Fitur Terpilih)
+1. `Age`
+2. `Gender`
+3. `Polyuria`
+4. `Polydipsia`
+5. `weakness`
+6. `Genital thrush`
+7. `visual blurring`
+8. `Itching`
+9. `delayed healing`
+10. `partial paresis`
+11. `Alopecia`
 
-## Disclaimer Medis
-Hasil prediksi GlucoGuard AI ini merupakan hasil komputasi model Machine Learning dan bersifat sebagai alat penapisan (*screening*) awal. Hasil prediksi **bukan merupakan diagnosis klinis resmi**. Dokter disarankan untuk melakukan konfirmasi lebih lanjut melalui tes laboratorium darah (HbA1c, GDP) sebelum menentukan diagnosis akhir pasien.
+### PSO (8 Fitur Terpilih)
+1. `Age`
+2. `Polyuria`
+3. `Polydipsia`
+4. `sudden weight loss`
+5. `visual blurring`
+6. `delayed healing`
+7. `muscle stiffness`
+8. `Alopecia`
