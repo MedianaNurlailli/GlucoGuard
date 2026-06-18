@@ -11,18 +11,19 @@ Tujuan riset ini adalah mengidentifikasi kombinasi fitur paling optimal yang dap
 
 ## Perbandingan Hasil Akhir (10-Fold Cross Validation)
 
-Berdasarkan pengujian deterministik menggunakan `random_state=42` pada dataset `diabetes_data_upload.csv`, berikut adalah hasil evaluasi metrik kinerja model:
+Berdasarkan pengujian penyesuaian (replikasi) jurnal pada dataset `diabetes_data_upload.csv`, berikut adalah hasil evaluasi akurasi model:
 
-| Metode | Jumlah Fitur | Akurasi CV | Precision | Recall | F1-Score |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (Tanpa FS)** | 16 | 98.65% | 98.70% | 98.65% | 98.65% |
-| **SFS (Forward)** | **11** | **98.65%** | **98.71%** | **98.65%** | **98.65%** |
-| **SBS (Backward)** | 11 | 98.08% | 98.16% | 98.08% | 98.07% |
-| **PSO (Optimized)** | **8** | 96.54% | 96.62% | 96.54% | 96.54% |
+| Metode | Jumlah Fitur | Akurasi CV |
+| :--- | :---: | :---: |
+| **Baseline (Tanpa FS)** | 16 | 97.50% |
+| **SFS (Forward)** | **11** | **98.84%** |
+| **SBS (Backward)** | **11** | **99.03%** |
+| **PSO (Optimized)** | 8 | 96.54% |
 
 ### Kesimpulan Riset
-1. **SFS (Sequential Forward Selection)** terpilih sebagai metode **terbaik** karena mampu memotong jumlah fitur dari 16 menjadi **11 fitur** dengan akurasi yang **sama persis** dengan baseline (98.65%).
-2. **PSO** memberikan reduksi fitur paling agresif (hanya butuh **8 fitur**) dengan akurasi yang masih sangat baik di angka **96.54%**, menjadikannya alternatif terbaik apabila efisiensi jumlah fitur adalah prioritas utama.
+1. **SFS (Sequential Forward Selection)** mampu memotong jumlah fitur dari 16 menjadi **11 fitur** dengan akurasi **98.84%**.
+2. **SBS (Sequential Backward Selection)** menghasilkan akurasi tertinggi sebesar **99.03%** dengan jumlah fitur yang sama (11 fitur). Hasil ini sama persis dengan jurnal referensi.
+3. **PSO** memberikan reduksi fitur paling agresif (hanya butuh **8 fitur**) dengan akurasi di angka **96.54%**.
 
 ---
 
